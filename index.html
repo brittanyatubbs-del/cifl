@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CIFL — Central Connecticut Intramural Fitness League</title>
+  <meta name="description" content="CIFL: a 5-week CrossFit-style intramural league across Central Connecticut gyms. 4 weeks + Finals. Teams, schedule, scoring, sponsors." />
+  <style>
+    :root{
+      --bg:#07121a;
+      --panel:#0b1c28;
+      --panel2:#0e2635;
+      --text:#e7f3ff;
+      --muted:#a9c0d3;
+      --line:#1c3a4f;
+      --accent:#27d7a3; /* green */
+      --accent2:#2fa8ff; /* blue */
+      --warn:#ffd166;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius:18px;
+      --max:1100px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:var(--sans);
+      background: radial-gradient(1200px 600px at 70% -10%, rgba(47,168,255,.18), transparent 60%),
+                  radial-gradient(900px 500px at 10% 0%, rgba(39,215,163,.14), transparent 55%),
+                  var(--bg);
+      color:var(--text);
+      line-height:1.45;
+    }
+    a{color:inherit}
+    .wrap{max-width:var(--max); margin:0 auto; padding:24px}
+    .nav{
+      position:sticky; top:0;
+      backdrop-filter: blur(10px);
+      background: rgba(7,18,26,.6);
+      border-bottom:1px solid rgba(28,58,79,.55);
+      z-index:50;
+    }
+    .nav .wrap{display:flex; align-items:center; justify-content:space-between; gap:16px}
+    .brand{display:flex; align-items:center; gap:12px; text-decoration:none}
+    .logo{
+      width:44px; height:44px; border-radius:14px;
+      background: linear-gradient(135deg, rgba(39,215,163,.95), rgba(47,168,255,.95));
+      box-shadow: var(--shadow);
+    }
+    .brand h1{font-size:16px; margin:0; letter-spacing:.3px}
+    .brand span{display:block; font-size:12px; color:var(--muted); margin-top:2px}
+    .links{display:flex; flex-wrap:wrap; gap:14px; align-items:center}
+    .links a{
+      text-decoration:none;
+      color:var(--muted);
+      font-size:13px;
+      padding:8px 10px;
+      border-radius:12px;
+      border:1px solid transparent;
+    }
+    .links a:hover{color:var(--text); border-color:rgba(47,168,255,.25); background:rgba(14,38,53,.55)}
+    .cta{
+      text-decoration:none;
+      padding:10px 12px;
+      border-radius:14px;
+      font-size:13px;
+      background: linear-gradient(135deg, rgba(39,215,163,.22), rgba(47,168,255,.22));
+      border:1px solid rgba(39,215,163,.35);
+      color:var(--text);
+    }
+    .cta:hover{border-color:rgba(47,168,255,.55)}
+    .hero{
+      padding:34px 0 22px;
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap:22px;
+      align-items:stretch;
+    }
+    @media (max-width:900px){ .hero{grid-template-columns:1fr} }
+    .card{
+      background: linear-gradient(180deg, rgba(11,28,40,.92), rgba(11,28,40,.78));
+      border:1px solid rgba(28,58,79,.7);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding:20px;
+    }
+    .kicker{
+      display:inline-flex; gap:10px; align-items:center;
+      font-family:var(--mono);
+      font-size:12px;
+      color:var(--muted);
+      border:1px solid rgba(28,58,79,.7);
+      background:rgba(14,38,53,.55);
+      padding:8px 10px;
+      border-radius: 999px;
+    }
+    .dot{
+      width:10px; height:10px; border-radius:99px;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px rgba(39,215,163,.14);
+    }
+    h2{margin:14px 0 10px; font-size:36px; line-height:1.1}
+    .sub{color:var(--muted); font-size:15px; max-width:60ch}
+    .heroActions{display:flex; gap:12px; flex-wrap:wrap; margin-top:16px}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      gap:10px;
+      padding:11px 14px;
+      border-radius:14px;
+      border:1px solid rgba(28,58,79,.85);
+      background: rgba(14,38,53,.65);
+      color:var(--text);
+      text-decoration:none;
+      font-size:14px;
+    }
+    .btn.primary{
+      border-color: rgba(39,215,163,.55);
+      background: linear-gradient(135deg, rgba(39,215,163,.24), rgba(47,168,255,.20));
+    }
+    .btn:hover{border-color: rgba(47,168,255,.55)}
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:14px;
+      margin-top:14px;
+    }
+    @media (max-width:900px){ .grid{grid-template-columns:1fr} }
+    .stat{
+      background: rgba(14,38,53,.55);
+      border:1px solid rgba(28,58,79,.75);
+      border-radius: 16px;
+      padding:14px;
+    }
+    .stat b{display:block; font-size:18px}
+    .stat span{color:var(--muted); font-size:13px}
+    .section{padding:12px 0 6px}
+    .section h3{margin:0 0 10px; font-size:18px}
+    .twoCol{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:14px;
+    }
+    @media (max-width:900px){ .twoCol{grid-template-columns:1fr} }
+    .pill{
+      display:inline-block;
+      font-size:12px;
+      color:var(--muted);
+      border:1px solid rgba(28,58,79,.75);
+      background:rgba(14,38,53,.55);
+      padding:6px 10px;
+      border-radius: 999px;
+      margin:0 8px 8px 0;
+    }
+    table{
+      width:100%;
+      border-collapse: separate;
+      border-spacing:0;
+      overflow:hidden;
+      border-radius: 16px;
+      border:1px solid rgba(28,58,79,.75);
+      background: rgba(14,38,53,.35);
+    }
+    th, td{
+      padding:10px 12px;
+      border-bottom:1px solid rgba(28,58,79,.55);
+      font-size:13px;
+      color:var(--text);
+      text-align:left;
+      vertical-align:top;
+    }
+    th{color:var(--muted); font-family:var(--mono); font-weight:600; background: rgba(14,38,53,.65)}
+    tr:last-child td{border-bottom:none}
+    .muted{color:var(--muted)}
+    .tag{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:6px 10px;
+      border-radius: 999px;
+      border:1px solid rgba(28,58,79,.75);
+      background: rgba(14,38,53,.6);
+      font-size:12px;
+      color:var(--muted);
+    }
+    .tag .mini{width:8px;height:8px;border-radius:99px;background:var(--accent2); box-shadow:0 0 0 4px rgba(47,168,255,.14)}
+    .footer{
+      margin-top:22px;
+      padding:18px 0 30px;
+      border-top:1px solid rgba(28,58,79,.55);
+      color:var(--muted);
+      font-size:13px;
+    }
+    .rightCard h4{margin:0 0 10px; font-size:14px; color:var(--muted); font-family:var(--mono)}
+    .list{margin:0; padding-left:18px}
+    .list li{margin:8px 0; color:var(--text)}
+    .small{font-size:12px; color:var(--muted)}
+    .badge{
+      display:inline-flex; align-items:center; gap:10px;
+      padding:10px 12px;
+      border-radius:16px;
+      border:1px solid rgba(39,215,163,.35);
+      background: linear-gradient(135deg, rgba(39,215,163,.14), rgba(47,168,255,.10));
+      margin-top:12px;
+    }
+    .badge b{font-size:13px}
+    .badge span{font-size:12px; color:var(--muted)}
+    .inputRow{
+      display:grid; grid-template-columns: 1fr auto; gap:10px; margin-top:10px;
+    }
+    input{
+      width:100%;
+      padding:11px 12px;
+      border-radius:14px;
+      border:1px solid rgba(28,58,79,.85);
+      background: rgba(14,38,53,.55);
+      color:var(--text);
+      outline:none;
+    }
+    input:focus{border-color: rgba(47,168,255,.55)}
+  </style>
+</head>
+<body>
+
+  <div class="nav">
+    <div class="wrap">
+      <a class="brand" href="#top">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <h1>CIFL</h1>
+          <span>Central Connecticut Intramural Fitness League</span>
+        </div>
+      </a>
+      <div class="links">
+        <a href="#about">About</a>
+        <a href="#format">Format</a>
+        <a href="#schedule">Schedule</a>
+        <a href="#scoring">Scoring</a>
+        <a href="#sponsors">Sponsors</a>
+        <a href="#faq">FAQ</a>
+        <a class="cta" href="#contact">Get Updates</a>
+      </div>
+    </div>
+  </div>
+
+  <main class="wrap" id="top">
+    <section class="hero">
+      <div class="card">
+        <div class="kicker"><span class="dot"></span> Spring 2026 Pilot • ~6 gyms • 5 weeks (4 + Finals)</div>
+        <h2>Season-long intramural competition.<br/>Gym pride, weekly matchups, Finals week.</h2>
+        <p class="sub">
+          CIFL is a 5-week, CrossFit-style league across Central Connecticut gyms. Teams compete weekly at their home gyms,
+          scores are tracked on one site, and the season ends with a Finals week.
+        </p>
+        <div class="heroActions">
+          <a class="btn primary" href="#format">How it works</a>
+          <a class="btn" href="#schedule">View schedule</a>
+          <a class="btn" href="#sponsors">Sponsor a week</a>
+        </div>
+
+        <div class="grid" aria-label="Key stats">
+          <div class="stat"><b>5 weeks</b><span>4 regular + Finals week</span></div>
+          <div class="stat"><b>~6 gyms</b><span>Pilot season target</span></div>
+          <div class="stat"><b>4 + 2</b><span>4-person team + 2 alternates</span></div>
+        </div>
+      </div>
+
+      <aside class="card rightCard">
+        <h4>Knowns (Pilot Draft)</h4>
+        <ul class="list">
+          <li><span class="muted">Teams:</span> 4 compete weekly; alternates cover availability</li>
+          <li><span class="muted">Workouts:</span> mix of individual + partner formats</li>
+          <li><span class="muted">Programming:</span> workouts released upfront</li>
+          <li><span class="muted">Tracking:</span> website for schedule, scoring, standings</li>
+        </ul>
+
+        <div class="badge">
+          <div aria-hidden="true" style="width:10px;height:10px;border-radius:99px;background:var(--warn);box-shadow:0 0 0 4px rgba(255,209,102,.14)"></div>
+          <div>
+            <b>Open items to finalize</b>
+            <div><span>Scheduling • home/away • judging standards</span></div>
+          </div>
+        </div>
+
+        <div style="margin-top:14px;">
+          <div class="tag"><span class="mini"></span> Competitive & community-first</div>
+          <div class="tag"><span class="mini"></span> Low admin burden</div>
+          <div class="tag"><span class="mini"></span> Sponsor-friendly weekly format</div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="section card" id="about">
+      <h3>About CIFL</h3>
+      <p class="muted" style="margin:0;">
+        A short, season-based intramural league to drive consistency, retention, and friendly rivalry across local gyms —
+        without the chaos of a traditional all-day competition.
+      </p>
+      <div style="margin-top:12px;">
+        <span class="pill">5 weeks total</span>
+        <span class="pill">Central programming</span>
+        <span class="pill">Home-gym execution</span>
+        <span class="pill">Finals week hype</span>
+      </div>
+    </section>
+
+    <section class="twoCol section" id="format">
+      <div class="card">
+        <h3>Format (What we know)</h3>
+        <ul class="list">
+          <li><b>Season:</b> 4
